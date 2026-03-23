@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Feel Makers | Video Production House</title>
+<meta name="description" content="The Feel Makers — a video production house led by director Lior Netzer. We craft corporate films, documentaries, event videos, and brand stories that inspire, inform, and leave a mark.">
+<meta name="keywords" content="video production, corporate film, documentary, brand video, event video, Israel, Lior Netzer, The Feel Makers">
+<meta name="author" content="The Feel Makers">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thefeelmakers.com">
+<meta property="og:title" content="The Feel Makers | Video Production House">
+<meta property="og:description" content="We craft corporate films, documentaries, event videos, and brand stories that inspire, inform, and leave a mark.">
+<meta property="og:image" content="https://thefeelmakers.com/wp-content/uploads/2025/06/white-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Feel Makers | Video Production House">
+<meta name="twitter:description" content="We craft corporate films, documentaries, event videos, and brand stories that inspire, inform, and leave a mark.">
+<!-- Favicon: save your logo as favicon.png next to index.html -->
+<link rel="icon" type="image/png" href="https://thefeelmakers.com/wp-content/uploads/2025/06/white-logo.png">
+<link rel="apple-touch-icon" href="https://thefeelmakers.com/wp-content/uploads/2025/06/white-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ef;
+    --gold: #c9a84c;
+    --gold-light: #e8cc80;
+    --gray: #888;
+    --dark-gray: #1a1a1a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; padding: 6rem 2rem 4rem; background: radial-gradient(ellipse at 50% 60%, #1a1508 0%, var(--black) 70%); }
+  .hero::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity:.4; pointer-events:none; }
+  .hero-logo { width:160px; margin-bottom:2.5rem; opacity:0; animation:fadeUp 1s .2s forwards; }
+  .hero-tagline { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,5vw,4.2rem); font-weight:300; font-style:italic; line-height:1.2; opacity:0; animation:fadeUp 1s .4s forwards; }
+  .hero-tagline em { font-style:normal; color:var(--gold); }
+  .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; opacity:0; animation:fadeUp 1s 1.2s forwards; cursor:pointer; color:var(--gray); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
+  .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SHARED */
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:300; letter-spacing:.02em; text-align:center; margin-bottom:.8rem; }
+  .section-title span { color:var(--gold); }
+  .section-divider { width:60px; height:1px; background:var(--gold); margin:.4rem auto 3rem; opacity:.5; }
+
+  /* PORTFOLIO */
+  #portfolio { padding:6rem 2rem; max-width:1400px; margin:0 auto; }
+
+  /* FILTER BAR */
+  .filter-bar { margin-bottom:3rem; }
+  .filter-clear-row { display:flex; justify-content:center; align-items:center; gap:1.2rem; margin-bottom:1.8rem; flex-wrap:wrap; }
+  .filter-clear-btn { background:none; border:1px solid #444; color:#aaa; font-family:'DM Sans',sans-serif; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; padding:.35rem 1rem; cursor:pointer; transition:all .2s; }
+  .filter-clear-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .active-count { font-size:.72rem; color:var(--gold); letter-spacing:.06em; min-height:1em; }
+  .filter-groups { display:flex; flex-direction:column; gap:1rem; }
+  .filter-group { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; justify-content:center; }
+  .filter-group-label { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:#444; min-width:90px; text-align:right; padding-right:.8rem; flex-shrink:0; }
+  .filter-btn { background:none; border:1px solid #252525; color:#666; font-family:'DM Sans',sans-serif; font-size:.7rem; padding:.28rem .75rem; cursor:pointer; transition:all .2s; white-space:nowrap; user-select:none; }
+  .filter-btn:hover { border-color:#555; color:#bbb; }
+  .filter-btn.active { background:var(--gold); border-color:var(--gold); color:var(--black); font-weight:500; }
+
+  /* FEATURED GRID */
+  .featured-section { margin-bottom: 4rem; }
+  .featured-label { font-size:.62rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; text-align:center; opacity:.8; }
+  .featured-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5px; margin-bottom:1.5px; }
+  .featured-grid .grid-item:first-child { grid-column:span 2; grid-row:span 2; aspect-ratio:unset; height:100%; min-height:300px; }
+  .featured-grid .grid-item { aspect-ratio:16/9; }
+  .featured-badge { position:absolute; top:.7rem; left:.7rem; background:var(--gold); color:var(--black); font-size:.58rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; padding:.25rem .6rem; z-index:2; }
+  @media(max-width:700px){ .featured-grid { grid-template-columns:1fr; } .featured-grid .grid-item:first-child { grid-column:span 1; grid-row:span 1; min-height:unset; } }
+
+  /* SEARCH */
+  .search-wrap { display:flex; justify-content:center; margin-bottom:2rem; }
+  .search-input { background:none; border:none; border-bottom:1px solid #333; color:var(--white); font-family:'DM Sans',sans-serif; font-size:.85rem; font-weight:300; padding:.6rem .2rem; width:100%; max-width:400px; outline:none; transition:border-color .2s; letter-spacing:.04em; }
+  .search-input::placeholder { color:#444; }
+  .search-input:focus { border-color:var(--gold); }
+
+  /* MODAL ACTIONS */
+  .modal-actions { display:flex; align-items:center; justify-content:space-between; padding:.8rem 0 0; flex-wrap:wrap; gap:.8rem; }
+  .modal-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:300; color:var(--white); padding:0; flex:1; }
+  .modal-btn { display:inline-flex; align-items:center; gap:.4rem; background:none; border:1px solid #333; color:#888; font-family:'DM Sans',sans-serif; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; padding:.35rem .85rem; cursor:pointer; text-decoration:none; transition:all .2s; white-space:nowrap; }
+  .modal-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .modal-btn svg { width:13px; height:13px; fill:currentColor; flex-shrink:0; }
+  .modal-btn.copied { border-color:#4caf50; color:#4caf50; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.5px; }
+  .grid-item { position:relative; aspect-ratio:16/9; overflow:hidden; cursor:pointer; background:#111; }
+  .grid-item.hidden { display:none; }
+  .grid-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s; filter:brightness(.85) saturate(.9); }
+  .grid-item:hover img { transform:scale(1.06); filter:brightness(1) saturate(1.1); }
+  .grid-item-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%); opacity:0; transition:opacity .35s; display:flex; align-items:flex-end; padding:1rem; }
+  .grid-item:hover .grid-item-overlay { opacity:1; }
+  .grid-item-title { font-size:.82rem; color:var(--white); line-height:1.3; }
+  .play-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(.8); width:52px; height:52px; background:rgba(201,168,76,.9); border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .3s,transform .3s; }
+  .play-icon svg { width:20px; height:20px; fill:#000; margin-left:3px; }
+  .grid-item:hover .play-icon { opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+  /* LOAD MORE */
+  .load-more-wrap { text-align:center; margin-top:3rem; }
+  .load-more-btn { background:none; border:1px solid var(--gold); color:var(--gold); font-family:'DM Sans',sans-serif; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; padding:.8rem 2.5rem; cursor:pointer; transition:all .25s; }
+  .load-more-btn:hover:not(:disabled) { background:var(--gold); color:var(--black); }
+  .load-more-btn:disabled { opacity:.3; cursor:default; }
+  .grid-count { text-align:center; margin-top:.8rem; font-size:.7rem; color:#444; letter-spacing:.06em; }
+
+  /* MODAL */
+  .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.93); z-index:1000; display:flex; align-items:center; justify-content:center; padding:2rem; opacity:0; pointer-events:none; transition:opacity .3s; backdrop-filter:blur(8px); }
+  .modal-backdrop.open { opacity:1; pointer-events:all; }
+  .modal-inner { width:100%; max-width:900px; position:relative; transform:scale(.95); transition:transform .3s; }
+  .modal-backdrop.open .modal-inner { transform:scale(1); }
+  .modal-video-wrap { position:relative; padding-bottom:56.25%; height:0; background:#000; }
+  .modal-video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .modal-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:300; color:var(--white); padding:1rem 0 0; }
+  .modal-close { position:absolute; top:-2.5rem; right:0; background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer; opacity:.7; transition:opacity .2s; }
+  .modal-close:hover { opacity:1; }
+
+  /* ABOUT */
+  #about { padding:7rem 2rem; background:var(--dark-gray); position:relative; overflow:hidden; }
+  #about::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:1px; height:80px; background:linear-gradient(to bottom,transparent,var(--gold)); opacity:.4; }
+  .about-inner { max-width:860px; margin:0 auto; text-align:center; }
+  .about-lead { font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,2vw,1.4rem); color:#ccc; line-height:1.75; margin-bottom:2.5rem; }
+  .about-lead strong { color:var(--white); }
+  .about-body { display:flex; align-items:center; gap:3rem; text-align:left; }
+  .about-photo { width:160px; height:160px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid #2a2a2a; filter:grayscale(15%); }
+  .about-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.05rem,2vw,1.35rem); font-weight:300; line-height:1.8; color:#bbb; }
+  .about-text strong { color:var(--white); }
+  @media(max-width:600px){ .about-body{flex-direction:column;align-items:center;text-align:center} }
+
+  /* BTS */
+  #bts { padding:6rem 0; background:var(--black); }
+  #bts .section-title,#bts .section-divider { padding:0 2rem; }
+  .bts-scroll { display:flex; gap:2px; overflow-x:auto; padding:0 2rem 1.5rem; scrollbar-width:thin; scrollbar-color:var(--gold) transparent; }
+  .bts-scroll::-webkit-scrollbar { height:3px; }
+  .bts-scroll::-webkit-scrollbar-thumb { background:var(--gold); border-radius:2px; }
+  .bts-img { flex:0 0 auto; height:300px; width:auto; object-fit:cover; filter:grayscale(20%); transition:filter .3s; }
+  .bts-img:hover { filter:grayscale(0%); }
+
+  /* TESTIMONIALS CAROUSEL */
+  #testimonials { padding:7rem 2rem; background:var(--dark-gray); }
+  .carousel-wrap { max-width:800px; margin:0 auto; }
+  .carousel-track-outer { overflow:hidden; }
+  .carousel-track { display:flex; transition:transform .5s cubic-bezier(.4,0,.2,1); }
+  .testimonial-slide { min-width:100%; padding:0 .25rem; }
+  .testimonial-card { border:1px solid #252525; padding:2.5rem 2.5rem 2rem; position:relative; background:rgba(255,255,255,.02); min-height:200px; }
+  .testimonial-card::before { content:'\201C'; font-family:'Cormorant Garamond',serif; font-size:6rem; color:var(--gold); opacity:.12; position:absolute; top:.2rem; left:1.5rem; line-height:1; }
+  .testimonial-text { font-family:'Cormorant Garamond',serif; font-size:1.12rem; font-style:italic; color:#bbb; line-height:1.8; margin-bottom:1.5rem; }
+  .testimonial-text.rtl { direction:rtl; }
+  .testimonial-author { font-size:.78rem; font-weight:500; color:var(--gold); letter-spacing:.06em; }
+  .testimonial-role { font-size:.72rem; color:var(--gray); margin-top:.2rem; }
+  .carousel-nav { display:flex; justify-content:center; align-items:center; gap:1.5rem; margin-top:2rem; }
+  .carousel-btn { background:none; border:1px solid #333; color:#666; width:40px; height:40px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
+  .carousel-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .carousel-dots { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; }
+  .carousel-dot { width:6px; height:6px; border-radius:50%; background:#333; cursor:pointer; transition:background .2s; }
+  .carousel-dot.active { background:var(--gold); }
+
+  /* CLIENTS TICKER */
+  #clients { padding:5rem 2rem; background:var(--black); overflow:hidden; }
+  .clients-ticker-wrap { overflow:hidden; mask-image:linear-gradient(to right,transparent 0%,black 8%,black 92%,transparent 100%); -webkit-mask-image:linear-gradient(to right,transparent 0%,black 8%,black 92%,transparent 100%); margin-top:1rem; }
+  .clients-ticker { display:flex; gap:3.5rem; align-items:center; width:max-content; animation:ticker 35s linear infinite; }
+  .clients-ticker:hover { animation-play-state:paused; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .client-logo { width:70px; height:70px; object-fit:contain; filter:grayscale(100%) brightness(.5); transition:filter .3s; flex-shrink:0; }
+  .client-logo:hover { filter:grayscale(0%) brightness(1); }
+
+  /* CONTACT */
+  #contact { padding:7rem 2rem; background:var(--dark-gray); text-align:center; }
+  .contact-email { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--white); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:.2rem; transition:color .25s; }
+  .contact-email:hover { color:var(--gold-light); }
+  .contact-links { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-top:2.5rem; }
+  .contact-link { display:flex; flex-direction:column; align-items:center; gap:.5rem; text-decoration:none; color:var(--gray); transition:color .25s; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+  .contact-link:hover { color:var(--gold-light); }
+  .contact-link svg { width:22px; height:22px; fill:currentColor; }
+
+  footer { padding:2rem; text-align:center; font-size:.72rem; color:#333; letter-spacing:.08em; border-top:1px solid #161616; }
+
+  @media(max-width:600px) {
+    .grid { grid-template-columns:repeat(2,1fr); gap:1px; }
+    .filter-btn { font-size:.62rem; padding:.25rem .55rem; }
+    .filter-group-label { min-width:unset; text-align:center; padding-right:0; width:100%; }
+    .bts-img { height:200px; }
+    .testimonial-card { padding:2rem 1.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://thefeelmakers.com/wp-content/uploads/2025/06/white-logo.png" alt="The Feel Makers" class="hero-logo">
+  <h1 class="hero-tagline">Telling your story so<br>people <em>feel</em> it.</h1>
+  <a href="#portfolio" class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </a>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2 class="section-title">Our <span>Work</span></h2>
+  <div class="section-divider"></div>
+
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="Search videos…" autocomplete="off">
+  </div>
+
+  <!-- Featured videos — built by JS from videos marked featured:true -->
+  <div class="featured-section" id="featuredSection">
+    <div class="featured-label">Featured Work</div>
+    <div class="featured-grid" id="featuredGrid"></div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-clear-row">
+      <button class="filter-clear-btn" id="clearFilters">Clear filters</button>
+      <span class="active-count" id="activeCount"></span>
+    </div>
+    <div class="filter-groups">
+      <div class="filter-group">
+        <span class="filter-group-label">Video Type</span>
+        <button class="filter-btn" data-group="type" data-filter="case-study">Case Study</button>
+        <button class="filter-btn" data-group="type" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-group="type" data-filter="corporate">Corporate & Brand</button>
+        <button class="filter-btn" data-group="type" data-filter="do-good">Do Good</button>
+        <button class="filter-btn" data-group="type" data-filter="documentary">Documentary</button>
+        <button class="filter-btn" data-group="type" data-filter="dynamic">Dynamic Edit</button>
+        <button class="filter-btn" data-group="type" data-filter="events">Events</button>
+        <button class="filter-btn" data-group="type" data-filter="fun">Fun</button>
+        <button class="filter-btn" data-group="type" data-filter="informational">Informational</button>
+        <button class="filter-btn" data-group="type" data-filter="israel">Israel</button>
+        <button class="filter-btn" data-group="type" data-filter="motion">Motion Graphics</button>
+        <button class="filter-btn" data-group="type" data-filter="music">Music</button>
+        <button class="filter-btn" data-group="type" data-filter="openers">Openers</button>
+        <button class="filter-btn" data-group="type" data-filter="public-affairs">Public Affairs</button>
+        <button class="filter-btn" data-group="type" data-filter="recap">Recap</button>
+        <button class="filter-btn" data-group="type" data-filter="social">Social Media</button>
+        <button class="filter-btn" data-group="type" data-filter="testimonials-tag">Testimonials</button>
+        <button class="filter-btn" data-group="type" data-filter="tribute">Tribute</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Industry</span>
+        <button class="filter-btn" data-group="industry" data-filter="arts">Arts & Culture</button>
+        <button class="filter-btn" data-group="industry" data-filter="construction">Construction</button>
+        <button class="filter-btn" data-group="industry" data-filter="education">Education</button>
+        <button class="filter-btn" data-group="industry" data-filter="energy">Energy</button>
+        <button class="filter-btn" data-group="industry" data-filter="fashion">Fashion</button>
+        <button class="filter-btn" data-group="industry" data-filter="finance">Finance</button>
+        <button class="filter-btn" data-group="industry" data-filter="food">Food & Beverage</button>
+        <button class="filter-btn" data-group="industry" data-filter="healthcare">Healthcare</button>
+        <button class="filter-btn" data-group="industry" data-filter="security">Security</button>
+        <button class="filter-btn" data-group="industry" data-filter="sports">Sports</button>
+        <button class="filter-btn" data-group="industry" data-filter="tech">Tech</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Client Type</span>
+        <button class="filter-btn" data-group="client" data-filter="brands">Brands</button>
+        <button class="filter-btn" data-group="client" data-filter="corporate-client">Corporate</button>
+        <button class="filter-btn" data-group="client" data-filter="enterprise">Enterprise</button>
+        <button class="filter-btn" data-group="client" data-filter="nonprofit">Non-Profit</button>
+        <button class="filter-btn" data-group="client" data-filter="public-sector">Public Sector</button>
+        <button class="filter-btn" data-group="client" data-filter="startup">Startups</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="videoGrid"></div>
+  <div class="load-more-wrap">
+    <button class="load-more-btn" id="loadMoreBtn">Load more</button>
+    <div class="grid-count" id="gridCount"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <h2 class="section-title">Emotion <span>Leads.</span></h2>
+    <div class="section-divider"></div>
+    <p class="about-lead">
+      At <strong>The Feel Makers</strong>, we believe impactful video is felt, not just seen. We go beyond visuals to craft stories with clarity, emotion, and strategic purpose.
+    </p>
+    <div class="about-body">
+      <!--
+        PHOTO: Replace the src below with your actual photo.
+        If you host the file next to index.html, use: src="lior.jpg"
+        If using the WordPress URL it may expire — better to save the photo locally.
+      -->
+      <img class="about-photo"
+           src="https://thefeelmakers.com/wp-content/uploads/2025/07/2025-07-03-15_19_32.0750300-150x150.png"
+           alt="Lior Netzer"
+           onerror="this.style.display='none'">
+      <p class="about-text">
+        Led by director and producer <strong>Lior Netzer</strong>, we create films that inspire, inform, and leave a mark. We've partnered with companies, municipalities, non-profits, and global organizations, delivering resonant stories for every screen.<br><br>
+        <em>Bring us your message. We'll craft it into a powerful, unforgettable experience that drives genuine connection and real results.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BTS -->
+<section id="bts">
+  <h2 class="section-title">The Making of <span>the Feel</span></h2>
+  <div class="section-divider"></div>
+  <div class="bts-scroll">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20201207_172144-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20201125_163344-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20230328_163009-768x346.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20240623_123550-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20250409_170542-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG-20230520-WA0001-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-17-at-15.50.56_88cbf50a-768x576.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG_20190623_141822-768x574.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG-20210421-WA0007-768x1024.jpg" alt="">
+    <img class="bts-img" src="https://thefeelmakers.com/wp-content/uploads/2025/09/IMG-20220202-WA0023-768x576.jpg" alt="">
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2 class="section-title">What <span>Clients Say</span></h2>
+  <div class="section-divider"></div>
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="testimonialsTrack">
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">מה שהתחיל בפיצוח יצירתי נכון של אופי הסרטים שנדרשו, המשיך לצילומים מושקעים, לעריכות חכמות ולתוצאות מרגשות.</p>
+          <div class="testimonial-author">גיל כנעני</div>
+          <div class="testimonial-role">מנהלת שיווק, ינושבסקי הנדסה ובניין</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">תוך שבוע ימים הסרטון זכה למעל מליון צפיות בפייסבוק ולסיקור תקשורתי נרחב בכל הבמות האפשריות.</p>
+          <div class="testimonial-author">יותם טולוב</div>
+          <div class="testimonial-role">מנכ"ל בזכות</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">המוצר המוגמר היה בדיוק מה שראינו לעיני רוחנו.</p>
+          <div class="testimonial-author">מרב עמר</div>
+          <div class="testimonial-role">תקין מכשירים פיננסיים</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">היינו מרוצים מאוד הן ברמת התהליך הנעים והקולח והן ברמת התוצאה המלוטשת.</p>
+          <div class="testimonial-author">אהוד צלטנר</div>
+          <div class="testimonial-role">מנכ"ל EZWAY</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">ליאור נצר ידע לנווט את כתיבת התסריט, הבימוי, העיצוב והעריכה לכלל מוצר מושלם המוקרן כיום בהצלחה רבה.</p>
+          <div class="testimonial-author">בועז גרשון</div>
+          <div class="testimonial-role">רכז תיירות משגב</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">במהלך השנים ליאור יצר עבורנו למעלה מ-20 סרטים נפלאים לאירועים בהפקתנו, ואני ממליץ עליו בלב שלם.</p>
+          <div class="testimonial-author">נפתלי יחילצ'וק</div>
+          <div class="testimonial-role">אלקטרה טרגט</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text rtl">הגישה המקצועית, הרצינית והרגישה הפכה את העבודה ליעילה ונעימה.</p>
+          <div class="testimonial-author">צוות מרכז וויל</div>
+          <div class="testimonial-role">כפר שמריהו</div>
+        </div></div>
+
+        <!--
+          ENGLISH TESTIMONIALS — replace the placeholder text below with real quotes.
+          You can add as many <div class="testimonial-slide">...</div> blocks as you like.
+        -->
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text">Lior and his team delivered far beyond our expectations. The film captured exactly the emotion and message we wanted to convey to our global audience.</p>
+          <div class="testimonial-author">Geneva Summit Team</div>
+          <div class="testimonial-role">UN Watch / Geneva Summit for Human Rights</div>
+        </div></div>
+
+        <div class="testimonial-slide"><div class="testimonial-card">
+          <p class="testimonial-text">The Feel Makers understood our brand immediately. The final product was polished, powerful, and exactly on-message.</p>
+          <div class="testimonial-author">Intel Ignite Team</div>
+          <div class="testimonial-role">Intel Ignite Startup Accelerator</div>
+        </div></div>
+
+      </div>
+    </div>
+    <div class="carousel-nav">
+      <button class="carousel-btn" id="testPrev">&#8592;</button>
+      <div class="carousel-dots" id="testDots"></div>
+      <button class="carousel-btn" id="testNext">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <h2 class="section-title">Trusted <span>By</span></h2>
+  <div class="section-divider"></div>
+  <div class="clients-ticker-wrap">
+    <div class="clients-ticker" id="clientsTicker"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:500px;margin:0 auto">
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <div class="section-divider"></div>
+    <a href="/cdn-cgi/l/email-protection#acc5c2cac3ecd8c4c9cac9c9c0c1cdc7c9dedf82cfc3c1" class="contact-email"><span class="__cf_email__" data-cfemail="6801060e07281c000d0e0d0d040509030d1a1b460b0705">[email&#160;protected]</span></a>
+    <div class="contact-links">
+      <a href="tel:+972507201903" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        +972 50 720 1903
+      </a>
+      <a href="https://www.facebook.com/TheFeelmakers" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.youtube.com/@TheFeelMakers" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#000"/></svg>
+        YouTube
+      </a>
+      <a href="https://wa.me/972507201903" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© The Feel Makers. All Rights Reserved.</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-video-wrap">
+      <iframe id="modalIframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-title" id="modalTitle"></div>
+      <a class="modal-btn" id="modalYT" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0a0a0a"/></svg>
+        Watch on YouTube
+      </a>
+      <button class="modal-btn" id="modalShare">
+        <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        Share
+      </button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════════════════════════
+//  VIDEO DATA
+//  HOW TO ADD A NEW VIDEO:
+//  1. Find the YouTube video ID (the part after ?v= in the URL)
+//  2. Add a new line inside the videos array:
+//     { id: "YOUR_VIDEO_ID", title: "Your Title",
+//       tags: ["commercial","tech","brands"],
+//       thumb: "https://img.youtube.com/vi/YOUR_VIDEO_ID/mqdefault.jpg" },
+//  3. Save the file. Done — no other changes needed.
+//
+//  The thumb URL above works automatically for any YouTube video.
+//  Available tags:
+//    Video Type: case-study, commercial, corporate, do-good, documentary,
+//      dynamic, events, fun, informational, israel, motion, music, openers,
+//      public-affairs, recap, social, testimonials-tag, tribute
+//    Industry: arts, construction, education, energy, fashion, finance,
+//      food, healthcare, security, sports, tech
+//    Client Type: brands, corporate-client, enterprise, nonprofit,
+//      public-sector, startup
+// ══════════════════════════════════════════════════════════════
+const videos = [
+  { id:"coywvDJl1qE", title:"Stories of Resilience", tags:["documentary","do-good","israel","nonprofit"], featured:true, thumb:"https://img.youtube.com/vi/coywvDJl1qE/mqdefault.jpg" },
+  { id:"Sxr6msBvuIY", title:"2023 Geneva Summit Opening", tags:["openers","events","public-affairs","nonprofit"], featured:true, thumb:"https://img.youtube.com/vi/Sxr6msBvuIY/mqdefault.jpg" },
+  { id:"dtzRkg1pFhU", title:"Satellite Bio", tags:["corporate","tech","startup"], featured:true, thumb:"https://img.youtube.com/vi/dtzRkg1pFhU/mqdefault.jpg" },
+  { id:"MFbPSCSZHtw", title:"Local Elections 2024", tags:["public-affairs","israel","public-sector"], featured:true, thumb:"https://img.youtube.com/vi/MFbPSCSZHtw/mqdefault.jpg" },
+  { id:"2j7FKaWiN_Q", title:"Three Decades of Fighting for Truth at the UN", tags:["documentary","public-affairs","do-good"], featured:true, thumb:"https://img.youtube.com/vi/2j7FKaWiN_Q/mqdefault.jpg" },
+  { id:"AgeiV8vTEGE", title:"Herzl Social Impact Entrepreneurship Summit", tags:["events","openers","nonprofit"], featured:true, thumb:"https://img.youtube.com/vi/AgeiV8vTEGE/mqdefault.jpg" },
+  { id:"-Bttxa2FIBE", title:"The Herzl Leadership Conference", tags:["events","recap","nonprofit","israel"], thumb:"https://img.youtube.com/vi/-Bttxa2FIBE/mqdefault.jpg" },
+  { id:"HQX94RSUdcU", title:"MiNA Therapeutics", tags:["corporate","healthcare","startup"], thumb:"https://img.youtube.com/vi/HQX94RSUdcU/mqdefault.jpg" },
+  { id:"UNoGv2klrCc", title:"MetaSight", tags:["corporate","tech","startup"], thumb:"https://img.youtube.com/vi/UNoGv2klrCc/mqdefault.jpg" },
+  { id:"0AQqOjuWijM", title:"Menora Rent | מנורה שכירות", tags:["commercial","finance","brands"], thumb:"https://img.youtube.com/vi/0AQqOjuWijM/mqdefault.jpg" },
+  { id:"TIzCAC4lVdU", title:"2023 Geneva Summit Promo", tags:["commercial","public-affairs","nonprofit"], thumb:"https://img.youtube.com/vi/TIzCAC4lVdU/mqdefault.jpg" },
+  { id:"eG38KwdXv7o", title:"Story of Yodfat", tags:["documentary","israel","do-good"], thumb:"https://img.youtube.com/vi/eG38KwdXv7o/mqdefault.jpg" },
+  { id:"tnWyd-6u2Vs", title:"אלקטרה סרט אירוע 2021", tags:["events","recap","corporate","enterprise"], thumb:"https://img.youtube.com/vi/tnWyd-6u2Vs/mqdefault.jpg" },
+  { id:"cT48myVIui0", title:"The National COVID Testing Array", tags:["documentary","healthcare","public-sector"], thumb:"https://img.youtube.com/vi/cT48myVIui0/mqdefault.jpg" },
+  { id:"tQnAXjTlIr0", title:"aMoon Velocity", tags:["corporate","finance","enterprise"], thumb:"https://img.youtube.com/vi/tQnAXjTlIr0/mqdefault.jpg" },
+  { id:"H3L368VkOZ0", title:"SOPHiA GENETICS", tags:["corporate","healthcare","tech","startup"], thumb:"https://img.youtube.com/vi/H3L368VkOZ0/mqdefault.jpg" },
+  { id:"VxJQtVnWfio", title:"Emma Reilly", tags:["documentary","public-affairs","do-good"], thumb:"https://img.youtube.com/vi/VxJQtVnWfio/mqdefault.jpg" },
+  { id:"F3L3xnYl014", title:"MDClone", tags:["corporate","healthcare","tech"], thumb:"https://img.youtube.com/vi/F3L3xnYl014/mqdefault.jpg" },
+  { id:"jA9duOQIW7g", title:"2024 Geneva Summit promo", tags:["commercial","public-affairs","nonprofit"], thumb:"https://img.youtube.com/vi/jA9duOQIW7g/mqdefault.jpg" },
+  { id:"XWaZNViwlfo", title:"vcita: 10th anniversary", tags:["corporate","tech","brands"], thumb:"https://img.youtube.com/vi/XWaZNViwlfo/mqdefault.jpg" },
+  { id:"pBjboW7azKw", title:"The Story of Nehoray Levy", tags:["documentary","do-good","israel"], thumb:"https://img.youtube.com/vi/pBjboW7azKw/mqdefault.jpg" },
+  { id:"1GTyKpo7zfg", title:"2024 Geneva Summit Opening", tags:["openers","events","public-affairs"], thumb:"https://img.youtube.com/vi/1GTyKpo7zfg/mqdefault.jpg" },
+  { id:"FBAN8593iCk", title:"The Story of Shiri Peled", tags:["documentary","do-good","israel"], thumb:"https://img.youtube.com/vi/FBAN8593iCk/mqdefault.jpg" },
+  { id:"Ki0ayQk0Y5Q", title:"The Story of Nimrod Palmach", tags:["documentary","do-good","israel","sports"], thumb:"https://img.youtube.com/vi/Ki0ayQk0Y5Q/mqdefault.jpg" },
+  { id:"Y36TdrJ8aHQ", title:"Ultima Genomics", tags:["corporate","healthcare","tech","startup"], thumb:"https://img.youtube.com/vi/Y36TdrJ8aHQ/mqdefault.jpg" },
+  { id:"3ZpRv_0ixOY", title:"אלקטרה - להוביל ולנצח", tags:["corporate","construction","enterprise"], thumb:"https://img.youtube.com/vi/3ZpRv_0ixOY/mqdefault.jpg" },
+  { id:"jnm3EehYUE4", title:"Intel Ignite Cohort 7 bloopers", tags:["fun","tech","enterprise"], thumb:"https://img.youtube.com/vi/jnm3EehYUE4/mqdefault.jpg" },
+  { id:"MPhrPIfSFtU", title:"אלקו: שנה טובה", tags:["events","corporate","enterprise"], thumb:"https://img.youtube.com/vi/MPhrPIfSFtU/mqdefault.jpg" },
+  { id:"fCF4lojqtJU", title:"Intel Ignite Cohort 8 bloopers", tags:["fun","tech","enterprise"], thumb:"https://img.youtube.com/vi/fCF4lojqtJU/mqdefault.jpg" },
+  { id:"Tnt59ZFmpZU", title:"aMoon: 2022 in Review", tags:["recap","finance","enterprise"], thumb:"https://img.youtube.com/vi/Tnt59ZFmpZU/mqdefault.jpg" },
+  { id:"1EHat8kQpFk", title:"מנורה שכירות - סושיאל", tags:["social","finance","brands"], thumb:"https://img.youtube.com/vi/1EHat8kQpFk/mqdefault.jpg" },
+  { id:"IIxYkYCbgb4", title:"Richard Kemp", tags:["documentary","public-affairs"], thumb:"https://img.youtube.com/vi/IIxYkYCbgb4/mqdefault.jpg" },
+  { id:"CyloKgl5wLQ", title:"2025 Geneva Summit Promo", tags:["commercial","public-affairs","nonprofit"], thumb:"https://img.youtube.com/vi/CyloKgl5wLQ/mqdefault.jpg" },
+  { id:"XQYwbN_9k5w", title:"Ibex", tags:["corporate","tech","startup"], thumb:"https://img.youtube.com/vi/XQYwbN_9k5w/mqdefault.jpg" },
+  { id:"M5wylb9H2to", title:"פפר עושה לכם סדר", tags:["commercial","finance","brands"], thumb:"https://img.youtube.com/vi/M5wylb9H2to/mqdefault.jpg" },
+  { id:"dKPxOvoT1y0", title:"פפר צעירים: יחצ", tags:["commercial","finance","brands"], thumb:"https://img.youtube.com/vi/dKPxOvoT1y0/mqdefault.jpg" },
+  { id:"1uJEhgvZ3lM", title:"aMoon's Advisory", tags:["corporate","finance","enterprise"], thumb:"https://img.youtube.com/vi/1uJEhgvZ3lM/mqdefault.jpg" },
+  { id:"oOZ5UCAvKnk", title:"Nazanin Afshin-Jam", tags:["documentary","public-affairs","do-good"], thumb:"https://img.youtube.com/vi/oOZ5UCAvKnk/mqdefault.jpg" },
+  { id:"DxOD_HT_FUg", title:"2023 Neon Run promo", tags:["commercial","sports","events"], thumb:"https://img.youtube.com/vi/DxOD_HT_FUg/mqdefault.jpg" },
+  { id:"chdrXhY3PYQ", title:"Intel Ignite Cohort 5 testimonials", tags:["testimonials-tag","tech","enterprise"], thumb:"https://img.youtube.com/vi/chdrXhY3PYQ/mqdefault.jpg" },
+  { id:"9uWA3H5MTYE", title:"The Story of Shifra Boochris", tags:["documentary","do-good","israel"], thumb:"https://img.youtube.com/vi/9uWA3H5MTYE/mqdefault.jpg" },
+  { id:"7F6oBFp6rEg", title:"aMoon: Investor of Choice", tags:["corporate","finance","enterprise"], thumb:"https://img.youtube.com/vi/7F6oBFp6rEg/mqdefault.jpg" },
+  { id:"_AUkC20SIC8", title:"שבוע הבטיחות ברכבת ישראל 2024", tags:["informational","public-sector","israel"], thumb:"https://img.youtube.com/vi/_AUkC20SIC8/mqdefault.jpg" },
+  { id:"FGIZGZy5ueQ", title:"Perfect City 2022", tags:["events","public-sector"], thumb:"https://img.youtube.com/vi/FGIZGZy5ueQ/mqdefault.jpg" },
+  { id:"DNyTOBUAd8I", title:"Eleos", tags:["corporate","tech","startup"], thumb:"https://img.youtube.com/vi/DNyTOBUAd8I/mqdefault.jpg" },
+  { id:"s0m-lDfeSpI", title:"Omada Health", tags:["corporate","healthcare","startup"], thumb:"https://img.youtube.com/vi/s0m-lDfeSpI/mqdefault.jpg" },
+  { id:"TKuBsWzvtGc", title:"PxE Holographic Imaging", tags:["corporate","tech","startup"], thumb:"https://img.youtube.com/vi/TKuBsWzvtGc/mqdefault.jpg" },
+  { id:"ANJSvoMBzZs", title:"Intel Ignite Cohort 9 bloopers", tags:["fun","tech","enterprise"], thumb:"https://img.youtube.com/vi/ANJSvoMBzZs/mqdefault.jpg" },
+  { id:"wHFqlgifNcU", title:"Cannes' Israeli Pavilion", tags:["events","arts","israel"], thumb:"https://img.youtube.com/vi/wHFqlgifNcU/mqdefault.jpg" },
+  { id:"mfEK1EaIsrE", title:"Intel Ignite Testimonials – Cohort 8", tags:["testimonials-tag","tech","enterprise"], thumb:"https://img.youtube.com/vi/mfEK1EaIsrE/mqdefault.jpg" },
+  { id:"SR2I5niFIyc", title:"Intel Ignite Testimonials – Cohort 9", tags:["testimonials-tag","tech","enterprise"], thumb:"https://img.youtube.com/vi/SR2I5niFIyc/mqdefault.jpg" },
+  { id:"efHnQfitXIw", title:"Meet the Intel Ignite Team", tags:["corporate","tech","enterprise"], thumb:"https://img.youtube.com/vi/efHnQfitXIw/mqdefault.jpg" },
+  { id:"QLV-VBE57CA", title:"Magnum TLV 2016", tags:["events","food","brands"], thumb:"https://img.youtube.com/vi/QLV-VBE57CA/mqdefault.jpg" },
+  { id:"_lhk9oevEI0", title:"Living and Learning the Village Way", tags:["documentary","education","do-good"], thumb:"https://img.youtube.com/vi/_lhk9oevEI0/mqdefault.jpg" },
+  { id:"7nZSDJusMTk", title:"Ramat Gavriel Project Report", tags:["documentary","do-good","nonprofit"], thumb:"https://img.youtube.com/vi/7nZSDJusMTk/mqdefault.jpg" },
+  { id:"bxqafUAgtxw", title:"The Village Way", tags:["documentary","education","do-good"], thumb:"https://img.youtube.com/vi/bxqafUAgtxw/mqdefault.jpg" },
+  { id:"CIB-oNEydI0", title:"Johannes Felten: underwater shoot", tags:["commercial","arts","brands"], thumb:"https://img.youtube.com/vi/CIB-oNEydI0/mqdefault.jpg" },
+  { id:"U7Y2imEQyk8", title:"Baseball for All", tags:["documentary","sports","do-good"], thumb:"https://img.youtube.com/vi/U7Y2imEQyk8/mqdefault.jpg" },
+  { id:"eMPJqhmXyDY", title:"Perfect Summer 2018", tags:["events","public-sector"], thumb:"https://img.youtube.com/vi/eMPJqhmXyDY/mqdefault.jpg" },
+  { id:"ArTJL9kYQG4", title:"PT Nightrun 2022", tags:["events","sports","brands"], thumb:"https://img.youtube.com/vi/ArTJL9kYQG4/mqdefault.jpg" },
+  { id:"1U-qqoeyxkc", title:"The Making of Upsee", tags:["documentary","healthcare","do-good"], thumb:"https://img.youtube.com/vi/1U-qqoeyxkc/mqdefault.jpg" },
+  { id:"jA6hQpKH9cM", title:"אלקטרה: סיכום 2021", tags:["recap","construction","enterprise"], thumb:"https://img.youtube.com/vi/jA6hQpKH9cM/mqdefault.jpg" },
+  { id:"aOOxEK3Sm_A", title:"Intel Ignite Cohort 7 Testimonials", tags:["testimonials-tag","tech","enterprise"], thumb:"https://img.youtube.com/vi/aOOxEK3Sm_A/mqdefault.jpg" },
+  { id:"xVlHqt3V2PY", title:"The Story of Or Tzuk", tags:["documentary","do-good","israel"], thumb:"https://img.youtube.com/vi/xVlHqt3V2PY/mqdefault.jpg" },
+  { id:"XUtqeWdVqyg", title:"PEPPER: This Is Our Banking", tags:["commercial","finance","brands"], thumb:"https://img.youtube.com/vi/XUtqeWdVqyg/mqdefault.jpg" },
+  { id:"NF_YLkVSIiU", title:"2023 PT Nightrun", tags:["events","sports","brands"], thumb:"https://img.youtube.com/vi/NF_YLkVSIiU/mqdefault.jpg" },
+  { id:"iett64LTYvw", title:"Unilever 2023 Marketing Review", tags:["recap","food","enterprise"], thumb:"https://img.youtube.com/vi/iett64LTYvw/mqdefault.jpg" },
+  { id:"gLEQdJoGzag", title:"Israel Football League", tags:["documentary","sports","do-good"], thumb:"https://img.youtube.com/vi/gLEQdJoGzag/mqdefault.jpg" },
+  { id:"XBTWSDnRnRM", title:"Shufersal Event", tags:["events","food","brands"], thumb:"https://img.youtube.com/vi/XBTWSDnRnRM/mqdefault.jpg" },
+  { id:"JezAVp1JHIM", title:"Honoring Shimon Peres", tags:["tribute","public-affairs","israel"], thumb:"https://img.youtube.com/vi/JezAVp1JHIM/mqdefault.jpg" },
+  { id:"79_tQW_am0k", title:"Israeli Heroes Abroad", tags:["documentary","do-good","israel"], thumb:"https://img.youtube.com/vi/79_tQW_am0k/mqdefault.jpg" },
+  { id:"nOKr-d3wQII", title:"IDF Refreshment Center", tags:["documentary","do-good","israel","public-sector"], thumb:"https://img.youtube.com/vi/nOKr-d3wQII/mqdefault.jpg" },
+  { id:"2abwWe3jpJY", title:"aMoon 2020 LP Meeting", tags:["events","finance","enterprise"], thumb:"https://img.youtube.com/vi/2abwWe3jpJY/mqdefault.jpg" },
+  { id:"EUFTnC6P0QQ", title:"Save a Child's Heart", tags:["documentary","healthcare","do-good","nonprofit"], thumb:"https://img.youtube.com/vi/EUFTnC6P0QQ/mqdefault.jpg" },
+  { id:"H14c1ktkd9w", title:"Israel HLS&Cyber 2018", tags:["events","security","public-sector"], thumb:"https://img.youtube.com/vi/H14c1ktkd9w/mqdefault.jpg" },
+  { id:"8GxP25_8XyE", title:"White Line", tags:["commercial","fashion","brands"], thumb:"https://img.youtube.com/vi/8GxP25_8XyE/mqdefault.jpg" },
+  { id:"FF8bqiz98oo", title:"Magnum Bar TLV 2016", tags:["commercial","food","brands"], thumb:"https://img.youtube.com/vi/FF8bqiz98oo/mqdefault.jpg" },
+  { id:"9pxWqa4x4A4", title:"Ashalim Solar Tower", tags:["documentary","energy","corporate-client"], thumb:"https://img.youtube.com/vi/9pxWqa4x4A4/mqdefault.jpg" },
+  { id:"1q8r3lFHGQo", title:"Pfizer: Eliquis", tags:["commercial","healthcare","brands"], thumb:"https://img.youtube.com/vi/1q8r3lFHGQo/mqdefault.jpg" },
+  { id:"JVPpC_yuK4c", title:"PT Nightrun 2024", tags:["events","sports","brands"], thumb:"https://img.youtube.com/vi/JVPpC_yuK4c/mqdefault.jpg" },
+  { id:"EwibwE1g2jQ", title:"BIG Drones Contest", tags:["events","tech","fun"], thumb:"https://img.youtube.com/vi/EwibwE1g2jQ/mqdefault.jpg" },
+  { id:"xMRvsFFoBYo", title:"2022 Tiberias Marathon", tags:["events","sports","public-sector"], thumb:"https://img.youtube.com/vi/xMRvsFFoBYo/mqdefault.jpg" },
+  { id:"3Au68y7EPhk", title:"MODY homepage video", tags:["commercial","tech","startup"], thumb:"https://img.youtube.com/vi/3Au68y7EPhk/mqdefault.jpg" },
+  { id:"et6O3o_HdIw", title:"IAJF: Jerusalem reunification 50th anniversary", tags:["documentary","israel","nonprofit"], thumb:"https://img.youtube.com/vi/et6O3o_HdIw/mqdefault.jpg" },
+  { id:"iWD2NxAV700", title:"Ozempic event", tags:["events","healthcare","brands"], thumb:"https://img.youtube.com/vi/iWD2NxAV700/mqdefault.jpg" },
+  { id:"ZIf46FJRxuE", title:"2023 Week of Joy", tags:["events","public-sector","israel"], thumb:"https://img.youtube.com/vi/ZIf46FJRxuE/mqdefault.jpg" },
+  { id:"tIkKy4OzNxY", title:"2023 Neon Run", tags:["events","sports","brands"], thumb:"https://img.youtube.com/vi/tIkKy4OzNxY/mqdefault.jpg" },
+  { id:"ugDSQATn7KM", title:"Electra CP 2020 recap", tags:["recap","construction","enterprise"], thumb:"https://img.youtube.com/vi/ugDSQATn7KM/mqdefault.jpg" },
+  { id:"8PRtZDUvo1E", title:"Israel Sports Ambassadors", tags:["documentary","sports","do-good","israel"], thumb:"https://img.youtube.com/vi/8PRtZDUvo1E/mqdefault.jpg" },
+  { id:"wT_RmJGpFLs", title:"Open a Door: showcase", tags:["documentary","do-good","nonprofit"], thumb:"https://img.youtube.com/vi/wT_RmJGpFLs/mqdefault.jpg" },
+  { id:"PmMZbFVclac", title:"The Power Couple Bronicki", tags:["documentary","energy","corporate-client"], thumb:"https://img.youtube.com/vi/PmMZbFVclac/mqdefault.jpg" },
+  { id:"0fDyGM7FEW8", title:"Investo Capital", tags:["corporate","finance","startup"], thumb:"https://img.youtube.com/vi/0fDyGM7FEW8/mqdefault.jpg" },
+  { id:"HderxGWZGHU", title:"Israel HLS&Cyber 2016", tags:["events","security","public-sector"], thumb:"https://img.youtube.com/vi/HderxGWZGHU/mqdefault.jpg" },
+];
+
+const LOGOS = [
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/aipac-logo-150x150.png", alt:"AIPAC" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/vcita-logo-150x150.png", alt:"vcita" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/AMCHAM-logo-150x150.png", alt:"AMCHAM" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/amoon-logo-150x150.png", alt:"aMoon" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/electra-target-logo-150x150.png", alt:"Electra Target" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/intel-logo-150x150.png", alt:"Intel" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/pfizer-logo-150x150.png", alt:"Pfizer" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/unilever-logo-150x150.png", alt:"Unilever" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/strauss-logo-150x150.png", alt:"Strauss" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/leumi-logo-150x150.png", alt:"Leumi" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/poalim-logo-150x150.png", alt:"Poalim" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/pepper-150x150.png", alt:"Pepper" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/mizrahi-150x150.png", alt:"Mizrahi" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/Nestle-logo-150x150.png", alt:"Nestle" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/checkp-logo-150x150.png", alt:"Check Point" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/electra-logo-150x150.png", alt:"Electra" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/Rakevet-logo-150x150.png", alt:"Israel Railways" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/ferrero-logo-150x150.png", alt:"Ferrero" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/Shufersal-logo-150x150.png", alt:"Shufersal" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/menora-150x150.png", alt:"Menora" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/GS-logo-150x150.png", alt:"Geneva Summit" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/kolmobil-logo-150x150.png", alt:"Kolmobil" },
+  { src:"https://thefeelmakers.com/wp-content/uploads/2025/07/ashkelon-logo-150x150.png", alt:"Ashkelon" },
+];
+
+// ── FEATURED GRID ──
+(function() {
+  const featuredVideos = videos.filter(v => v.featured);
+  const fg = document.getElementById('featuredGrid');
+  featuredVideos.forEach((v, i) => {
+    const el = document.createElement('div');
+    el.className = 'grid-item';
+    el.innerHTML = `
+      <img src="${v.thumb}" alt="${v.title}" loading="lazy">
+      <div class="featured-badge">Featured</div>
+      <div class="grid-item-overlay"><div class="grid-item-title">${v.title}</div></div>
+      <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>`;
+    el.addEventListener('click', () => openModal(v.id, v.title));
+    fg.appendChild(el);
+  });
+})();
+
+// ── GRID ──
+const INITIAL = 30;
+const activeFilters = { type: new Set(), industry: new Set(), client: new Set() };
+let visibleCount = INITIAL;
+let searchQuery = '';
+let filteredVideos = [...videos];
+let filtersActive = false;
+const grid = document.getElementById('videoGrid');
+const loadMoreBtn = document.getElementById('loadMoreBtn');
+const gridCountEl = document.getElementById('gridCount');
+const activeCountEl = document.getElementById('activeCount');
+const featuredSection = document.getElementById('featuredSection');
+
+// Build DOM items (all videos, including featured — they show in both places)
+videos.forEach((v, i) => {
+  const el = document.createElement('div');
+  el.className = 'grid-item hidden';
+  el.dataset.index = i;
+  el.innerHTML = `<img src="${v.thumb}" alt="${v.title}" loading="lazy">
+    <div class="grid-item-overlay"><div class="grid-item-title">${v.title}</div></div>
+    <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>`;
+  el.addEventListener('click', () => openModal(v.id, v.title));
+  grid.appendChild(el);
+});
+
+function getFiltered() {
+  return videos.filter(v => {
+    const t = v.tags;
+    if (activeFilters.type.size && !t.some(x => activeFilters.type.has(x))) return false;
+    if (activeFilters.industry.size && !t.some(x => activeFilters.industry.has(x))) return false;
+    if (activeFilters.client.size && !t.some(x => activeFilters.client.has(x))) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      if (!v.title.toLowerCase().includes(q) && !t.some(tag => tag.includes(q))) return false;
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const anyActive = filtersActive || searchQuery.length > 0;
+  // Hide featured section when searching/filtering
+  featuredSection.style.display = anyActive ? 'none' : '';
+
+  grid.querySelectorAll('.grid-item').forEach(el => el.classList.add('hidden'));
+  const limit = anyActive ? filteredVideos.length : visibleCount;
+  filteredVideos.slice(0, limit).forEach(v => {
+    const el = grid.querySelector(`[data-index="${videos.indexOf(v)}"]`);
+    if (el) el.classList.remove('hidden');
+  });
+  const total = filteredVideos.length, showing = Math.min(limit, total);
+  gridCountEl.textContent = `Showing ${showing} of ${total} videos`;
+  loadMoreBtn.style.display = anyActive ? 'none' : '';
+  loadMoreBtn.disabled = showing >= total;
+  loadMoreBtn.textContent = showing >= total ? 'All videos shown' : 'Load more';
+}
+
+function applyFilters() {
+  const n = activeFilters.type.size + activeFilters.industry.size + activeFilters.client.size;
+  filtersActive = n > 0;
+  filteredVideos = getFiltered();
+  renderGrid();
+  activeCountEl.textContent = n ? `${n} filter${n > 1 ? 's' : ''} active` : '';
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const set = activeFilters[btn.dataset.group];
+    const f = btn.dataset.filter;
+    set.has(f) ? (set.delete(f), btn.classList.remove('active')) : (set.add(f), btn.classList.add('active'));
+    applyFilters();
+  });
+});
+
+document.getElementById('clearFilters').addEventListener('click', () => {
+  Object.values(activeFilters).forEach(s => s.clear());
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  filtersActive = false;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  filteredVideos = [...videos];
+  visibleCount = INITIAL;
+  renderGrid();
+  activeCountEl.textContent = '';
+});
+
+loadMoreBtn.addEventListener('click', () => { visibleCount = videos.length; renderGrid(); });
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQuery = this.value.trim();
+  filteredVideos = getFiltered();
+  renderGrid();
+});
+
+// Handle ?v=VIDEO_ID in URL to auto-open a video
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const vid = params.get('v');
+  if (vid) {
+    const v = videos.find(x => x.id === vid);
+    if (v) setTimeout(() => openModal(v.id, v.title), 400);
+  }
+})();
+
+renderGrid();
+
+// ── MODAL ──
+const modal = document.getElementById('modal');
+const modalIframe = document.getElementById('modalIframe');
+const modalTitle = document.getElementById('modalTitle');
+const modalYT = document.getElementById('modalYT');
+const modalShare = document.getElementById('modalShare');
+let currentVideoId = null;
+
+function openModal(id, title) {
+  currentVideoId = id;
+  modalIframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  modalTitle.textContent = title;
+  modalYT.href = `https://www.youtube.com/watch?v=${id}`;
+  modalShare.classList.remove('copied');
+  modalShare.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Share`;
+  // Update URL without reloading
+  history.replaceState(null, '', `?v=${id}`);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  modalIframe.src = '';
+  document.body.style.overflow = '';
+  currentVideoId = null;
+  history.replaceState(null, '', window.location.pathname);
+}
+
+modalShare.addEventListener('click', () => {
+  const url = `${location.origin}${location.pathname}?v=${currentVideoId}`;
+  navigator.clipboard.writeText(url).then(() => {
+    modalShare.classList.add('copied');
+    modalShare.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Copied!`;
+    setTimeout(() => {
+      modalShare.classList.remove('copied');
+      modalShare.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Share`;
+    }, 2500);
+  });
+});
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── TESTIMONIALS CAROUSEL ──
+(function() {
+  const track = document.getElementById('testimonialsTrack');
+  const dotsC = document.getElementById('testDots');
+  const slides = track.querySelectorAll('.testimonial-slide');
+  let cur = 0, timer;
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => go(i));
+    dotsC.appendChild(d);
+  });
+  function go(n) {
+    cur = (n + slides.length) % slides.length;
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dotsC.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+    clearInterval(timer); timer = setInterval(() => go(cur + 1), 5500);
+  }
+  document.getElementById('testPrev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('testNext').addEventListener('click', () => go(cur + 1));
+  timer = setInterval(() => go(cur + 1), 5500);
+})();
+
+// ── CLIENTS TICKER ──
+(function() {
+  const ticker = document.getEl
